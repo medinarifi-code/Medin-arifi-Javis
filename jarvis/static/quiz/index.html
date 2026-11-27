@@ -1,5 +1,9 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Protein-Quiz</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -37,7 +41,7 @@ h2{font:600 clamp(24px,5.6vw,31px)/1.18 Fredoka,system-ui,sans-serif;margin:10px
 .opt{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 16px;border:3px solid var(--edge);border-radius:18px;background:var(--card);color:var(--ink);font:700 20px Nunito,system-ui,sans-serif;text-align:left;cursor:pointer;box-shadow:0 4px 0 var(--edge);transition:transform .1s,box-shadow .1s}
 .opt b{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;font:700 20px Fredoka,system-ui,sans-serif;color:#2a2118}
 .opt:nth-child(1) b{background:#ffc93c}.opt:nth-child(2) b{background:#7fd3f7}.opt:nth-child(3) b{background:#ffa3c4}
-.opt:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 0 var(--edge)}
+.opt:hover:not(:disabled){background:var(--pic)}
 .opt:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
 .opt:focus-visible,.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .opt:disabled{cursor:default}
@@ -79,6 +83,25 @@ input[type=text]{width:100%;font:16px Nunito,system-ui,sans-serif;padding:13px 1
 hr{border:0;border-top:2px dashed var(--soft);margin:20px 0;opacity:.5}
 footer{text-align:center;margin-top:22px;font-weight:700;font-size:15px}
 footer a{color:var(--soft)}
+.rank{display:grid;gap:8px;margin-top:12px}
+.rank div{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--pic);font-weight:700}
+.rank .pl{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--card);border:3px solid var(--edge);font:700 17px Fredoka,system-ui,sans-serif;color:#2a2118}
+.rank .p1 .pl{background:#ffc93c}.rank .p2 .pl{background:#d8dde3}.rank .p3 .pl{background:#e3a26b}
+.rank .nm{overflow-wrap:anywhere}
+.rank .sc{font:700 20px Fredoka,system-ui,sans-serif;white-space:nowrap}
+.rank .tm{color:var(--soft);font-size:14px;white-space:nowrap}
+.bars{display:grid;gap:8px;margin-top:10px}
+.bars div{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:15px;font-weight:700}
+.bars .tr{grid-column:1/-1;height:12px;border-radius:99px;background:var(--pic);overflow:hidden}
+.bars .tr i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.bars .v{text-align:right;white-space:nowrap}
+.place{background:var(--okbg);border-radius:16px;padding:12px 16px;margin-top:16px;font-weight:800;text-align:center}
+.err{color:var(--no);font-weight:800;margin:10px 0 0}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.stat span{background:var(--pic);border-radius:99px;padding:4px 12px;font-weight:800;font-size:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}
+.tabs button{border:3px solid var(--edge);border-radius:99px;padding:6px 16px;background:var(--card);color:var(--ink);font:600 16px Fredoka,system-ui,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--acc);color:#fff}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .bob{animation:bob 1.6s ease-in-out infinite;transform-box:fill-box}
 @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
@@ -86,7 +109,8 @@ footer a{color:var(--soft)}
 @media(prefers-reduced-motion:reduce){.bob,.fb,.opt.ok b{animation:none}}
 @media(max-width:420px){.facts b{font-size:24px}.score{grid-template-columns:1fr;justify-items:center;text-align:center}}
 </style>
-
+</head>
+<body>
 <header class="hero" id="hero"></header>
 <div class="wrap">
   <main class="card" id="app"></main>
@@ -2406,7 +2430,7 @@ const Q=[
 const L=["A","B","C"];
 const hero=document.getElementById('hero'),app=document.getElementById('app'),foot=document.getElementById('foot');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S={step:-1,ans:[],name:""};
+let S={step:-1,ans:[],name:"",t0:0,secs:0,sent:null};
 
 /* ---------- sticker drawings (ink outline, flat shading) ---------- */
 const K='#2a2118',SW='stroke="#2a2118" stroke-width="3" stroke-linejoin="round"';
@@ -2471,10 +2495,13 @@ function start(){
    <h2>Teste dein Wissen über Proteine!</h2>
    <p style="margin:0">Tippe bei jeder Frage auf die richtige Antwort. Du siehst sofort, ob sie stimmt, und bekommst eine kurze Erklärung.</p>
    <div class="facts"><div><b>20</b><span>Aminosäuren</span></div><div><b>0,9 g</b><span>pro kg für Jugendliche</span></div><div><b>4 kcal</b><span>pro Gramm</span></div></div>
-   <form id="f"><label for="nm">Dein Vorname (freiwillig)</label>
-   <input type="text" id="nm" maxlength="30" autocomplete="given-name" value="${esc(S.name)}">
+   <form id="f"><label for="nm">Dein Name (für das Ranking)</label>
+   <input type="text" id="nm" maxlength="30" required autocomplete="given-name" placeholder="z. B. Lea M." value="${esc(S.name)}">
+   <p class="err" id="ne" hidden>Bitte gib deinen Namen ein.</p>
    <button class="btn" type="submit">Los geht's →</button></form>`;
-  document.getElementById('f').onsubmit=e=>{e.preventDefault();S.name=document.getElementById('nm').value.trim();S.step=0;S.ans=[];render();window.scrollTo(0,0)};
+  document.getElementById('f').onsubmit=e=>{e.preventDefault();const v=document.getElementById('nm').value.trim();
+    if(!v){document.getElementById('ne').hidden=false;document.getElementById('nm').focus();return}
+    S.name=v;S.step=0;S.ans=[];S.t0=Date.now();S.secs=0;S.sent=null;render();window.scrollTo(0,0)};
 }
 
 function question(){
@@ -2485,8 +2512,8 @@ function question(){
      return `<button class="opt ${c}" data-k="${k}" ${done?'disabled':''}><b>${L[k]}</b>${o}</button>`}).join('')}</div>
    ${done?`<div class="fb ${right?'ok':'no'}" role="status"><i>${right?'✓':'✗'}</i><div><strong>${right?'Richtig!':'Leider falsch.'}</strong>${q.e}</div></div>
    <button class="btn" id="nx">${i<Q.length-1?'Nächste Frage →':'Zum Ergebnis →'}</button>`:''}`;
-  app.querySelectorAll('.opt:not(:disabled)').forEach(b=>b.onclick=()=>{S.ans[i]=+b.dataset.k;render();document.getElementById('nx')?.focus({preventScroll:true})});
-  const nx=document.getElementById('nx');if(nx)nx.onclick=()=>{S.step++;render();window.scrollTo(0,0)};
+  app.querySelectorAll('.opt:not(:disabled)').forEach(b=>b.onclick=()=>{S.ans[i]=+b.dataset.k;if(S.ans.length===Q.length)S.secs=(Date.now()-S.t0)/1000;render();document.getElementById('nx')?.focus({preventScroll:true})});
+  const nx=document.getElementById('nx');if(nx)nx.onclick=()=>{S.step++;if(S.step>=Q.length)submit();render();window.scrollTo(0,0)};
 }
 
 function result(){
@@ -2495,15 +2522,35 @@ function result(){
   app.innerHTML=`<div class="score">${PIC.medal(p)}<div><span class="tag">${S.name?esc(S.name)+', dein':'Dein'} Ergebnis</span>
    <div class="big">${p}<small> von ${Q.length} richtig</small></div><h2 style="margin:6px 0 0">${msg}</h2></div></div>
    <div class="rev">${Q.map((q,i)=>{const y=S.ans[i]===q.a;return `<div class="${y?'y':'n'}"><i>${y?'✓':'✗'}</i><span><b>${q.q}</b><br>Richtig: ${L[q.a]}) ${q.o[q.a]}${y?'':` · Deine Antwort: ${L[S.ans[i]]}) ${q.o[S.ans[i]]}`}</span></div>`}).join('')}</div>
-   <p class="note">Zeig dieses Ergebnis deiner Lehrkraft.</p>
+   <div class="place" id="place" role="status">${placeText()}</div>
    <button class="btn ghost" id="again">Nochmal spielen</button>`;
-  document.getElementById('again').onclick=()=>{S={step:-1,ans:[],name:S.name};render();window.scrollTo(0,0)};
+  document.getElementById('again').onclick=()=>{S={step:-1,ans:[],name:S.name,t0:0,secs:0,sent:null};render();window.scrollTo(0,0)};
 }
 
+function placeText(){const r=S.sent;
+  if(!r)return 'Ergebnis wird gesendet …';
+  if(r.error)return 'Dein Ergebnis konnte nicht gespeichert werden. Zeig es deiner Lehrkraft.';
+  return r.counted?`Du bist auf Platz ${r.place} von ${r.players}. Dein Ergebnis ist gespeichert.`:`Für „${esc(S.name)}“ zählt schon ein früherer Versuch (Platz ${r.place} von ${r.players}).`;
+}
+async function submit(){
+  S.sent=null;
+  try{const res=await fetch('/api/quiz/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({quiz:'protein',name:S.name,answers:S.ans,seconds:S.secs})});
+    S.sent=res.ok?await res.json():{error:true}}catch(e){S.sent={error:true}}
+  const el=document.getElementById('place');if(el)el.innerHTML=placeText();
+}
+let KEY='',TAB='rank',timer=null;
+try{KEY=sessionStorage.getItem('quizkey')||''}catch(e){}
+const fmt=s=>s>=60?`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')} min`:`${s<10?s.toFixed(1).replace('.',','):Math.round(s)} s`;
 function teacher(){
-  bigHero('Scanne den Code mit deiner Handy-Kamera');
+  bigHero(TAB==='qr'?'Scanne den Code mit deiner Handy-Kamera':'Lehrer-Ansicht');
   const url=location.href.split('#')[0];
-  app.innerHTML=`<span class="tag">Für die Lehrkraft</span><h2>QR-Code für die Klasse</h2>
+  app.innerHTML=`<span class="tag">Für die Lehrkraft</span>
+   <div class="tabs" role="group" aria-label="Ansicht"><button data-t="rank" aria-pressed="${TAB==='rank'}">Ranking</button><button data-t="qr" aria-pressed="${TAB==='qr'}">QR-Code</button></div>
+   <div id="tv"></div>`;
+  app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;teacher()});
+  clearInterval(timer);
+  if(TAB==='rank'){ranking();return}
+  document.getElementById('tv').innerHTML=`<h2>QR-Code für die Klasse</h2>
    <p style="margin:0">Zeig diese Seite am Beamer. Die Schüler scannen den Code und starten das Quiz auf ihrem Handy.</p>
    <div class="qrbox" id="qr" role="img" aria-label="QR-Code zum Quiz"></div>
    <div class="url" id="u"></div><hr>
@@ -2519,14 +2566,41 @@ function teacher(){
   document.getElementById('mk').onclick=()=>{const v=document.getElementById('lk').value.trim();if(v)draw(v)};
 }
 
+function ranking(){
+  const tv=document.getElementById('tv');
+  if(!KEY){tv.innerHTML=`<h2>Ranking ansehen</h2><form id="kf"><label for="pw">JARVIS-Passwort</label>
+     <input type="password" id="pw" autocomplete="current-password" style="width:100%;font:16px Nunito,sans-serif;padding:13px 16px;border:3px solid var(--edge);border-radius:14px;background:var(--card);color:var(--ink)">
+     <p class="err" id="pe" hidden>Falsches Passwort.</p><button class="btn" type="submit">Anzeigen</button></form>`;
+    document.getElementById('kf').onsubmit=e=>{e.preventDefault();KEY=document.getElementById('pw').value;load(true)};return}
+  tv.innerHTML=`<h2>Ranking</h2><div class="stat" id="st"></div><div class="rank" id="rk"><p class="note">Lädt …</p></div>
+   <hr><span class="tag">Wie viele haben richtig geantwortet?</span><div class="bars" id="bq"></div>
+   <hr><button class="btn ghost" id="clr">Alle Ergebnisse löschen (neue Klasse)</button><div id="cf"></div>`;
+  document.getElementById('clr').onclick=()=>{document.getElementById('cf').innerHTML=`<p style="font-weight:800;margin:14px 0 0">Wirklich alle Ergebnisse löschen?</p><div style="display:flex;gap:10px"><button class="btn" id="yes">Ja, löschen</button><button class="btn ghost" id="no">Abbrechen</button></div>`;
+    document.getElementById('no').onclick=()=>document.getElementById('cf').innerHTML='';
+    document.getElementById('yes').onclick=async()=>{await fetch('/api/quiz/results?quiz=protein',{method:'DELETE',headers:{'X-Jarvis-Key':KEY}}).catch(()=>{});document.getElementById('cf').innerHTML='';load()}};
+  load();timer=setInterval(load,4000);
+}
+async function load(first){
+  let d=null,code=0;
+  try{const r=await fetch('/api/quiz/results?quiz=protein',{headers:{'X-Jarvis-Key':KEY}});code=r.status;if(r.ok)d=await r.json()}catch(e){}
+  if(code===401){KEY='';try{sessionStorage.removeItem('quizkey')}catch(e){}clearInterval(timer);ranking();const pe=document.getElementById('pe');if(pe&&first)pe.hidden=false;return}
+  if(first&&d){try{sessionStorage.setItem('quizkey',KEY)}catch(e){}ranking();return}
+  const rk=document.getElementById('rk');if(!rk)return;
+  if(!d){rk.innerHTML='<p class="err">Server nicht erreichbar. Neuer Versuch in ein paar Sekunden …</p>';return}
+  document.getElementById('st').innerHTML=`<span>${d.players} ${d.players===1?'Teilnehmer':'Teilnehmer'}</span><span>Durchschnitt ${String(d.average).replace('.',',')} von ${Q.length}</span><span>aktualisiert sich automatisch</span>`;
+  rk.innerHTML=d.ranking.length?d.ranking.map(r=>`<div class="p${r.place}"><span class="pl">${r.place}</span><span class="nm">${esc(r.name)}</span><span class="sc">${r.score}/${r.total}</span><span class="tm">${fmt(r.seconds)}</span></div>`).join(''):'<p class="note">Noch keine Ergebnisse. Sobald jemand fertig ist, erscheint er hier.</p>';
+  document.getElementById('bq').innerHTML=Q.map((q,i)=>`<div><span>${i+1}. ${q.q}</span><span class="v">${d.correct_percent[i]} %</span><span class="tr"><i style="width:${d.correct_percent[i]}%"></i></span></div>`).join('');
+}
+
 function render(){
   const t=location.hash==='#lehrer';
+  if(!t)clearInterval(timer);
   if(t)teacher();else if(S.step<0)start();else if(S.step<Q.length)question();else result();
   foot.innerHTML=t?'<a href="#">← Zum Quiz</a>':'<a href="#lehrer">Lehrer-Ansicht mit QR-Code</a>';
 }
-window.claude?.hot?.snapshot?.(()=>S);
-const boot=d=>{if(d&&Array.isArray(d.ans))S=Object.assign(S,d);render()};
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
-window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+render();
 }
 </script>
+</body>
+</html>

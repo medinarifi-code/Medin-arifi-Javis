@@ -146,3 +146,15 @@ Unter **KI-Modelle** siehst du alle Anbieter mit echtem Status und kannst die Re
 | `jarvis/static/` | Oberfläche: `app.js` (Kern, Chat, Stimme), `pages.js` (alle Bereiche), `app.css` (HUD) |
 
 Tests: `python -m pytest tests`
+
+## Schul-Quiz (Proteinkonsum)
+
+Unter `https://<deine-jarvis-adresse>/quiz/` läuft ein Handy-Quiz für die Klasse, ohne Login für die Schüler.
+
+- **Schüler:** QR-Code scannen, Namen eingeben, 5 Fragen beantworten. Am Ende sehen sie ihren Platz.
+- **Lehrkraft:** `…/quiz/#lehrer` öffnen (oder unten auf „Lehrer-Ansicht“ tippen). Der Reiter **QR-Code** ist für den Beamer.
+  Im Reiter **Ranking** gibst du dein JARVIS-Passwort ein. Danach siehst du das Live-Ranking (Punkte, bei Gleichstand zählt
+  die schnellere Zeit) und wie viele Prozent jede Frage richtig hatten. „Alle Ergebnisse löschen“ setzt es für die nächste Klasse zurück.
+- Pro Name zählt nur der erste Versuch.
+- Ohne `DATABASE_URL` gehen die Ergebnisse bei einem Neustart von Render verloren (z. B. nach 15 Minuten ohne Besucher).
+  Für die Dauer einer Schulstunde reicht das. Wer sie behalten will, richtet eine kostenlose Postgres-Datenbank ein (siehe oben).

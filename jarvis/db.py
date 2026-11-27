@@ -153,6 +153,16 @@ feedback = Table("feedback", md,
                  Column("question", Text, default=""),
                  Column("answer", Text, default=""))
 
+quiz_results = Table("quiz_results", md,                               # Schul-Quiz unter /quiz/
+                     Column("id", Integer, primary_key=True, autoincrement=True),
+                     Column("quiz", String(40), nullable=False),
+                     Column("name", String(40), nullable=False),
+                     Column("score", Integer, default=0),
+                     Column("total", Integer, default=0),
+                     Column("answers", Text, default="[]"),             # JSON-Liste der gewählten Antworten
+                     Column("seconds", Float, default=0),
+                     Column("created", Float, default=now))
+
 
 class DB:
     def __init__(self, url: str | None = None, fallback_dir: Path | None = None):

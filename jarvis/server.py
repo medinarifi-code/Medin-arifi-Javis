@@ -528,6 +528,7 @@ def system():
 
 
 from . import api_core  # noqa: E402,F401  (registriert die Kern-Endpunkte)
+from . import quiz  # noqa: E402,F401  (Schul-Quiz unter /quiz/)
 
 # --------------------------------------------------------------------------- Dateien
 @app.get("/files/{rel_path:path}")
