@@ -102,7 +102,7 @@ footer a{color:var(--soft)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}
 .tabs button{border:3px solid var(--edge);border-radius:99px;padding:6px 16px;background:var(--card);color:var(--ink);font:600 16px Fredoka,system-ui,sans-serif;cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--acc);color:#fff}
-.hello{display:grid;grid-template-columns:clamp(92px,24vw,128px) minmax(0,1fr);gap:14px;align-items:center;margin:2px 0 6px}
+.hello{display:grid;grid-template-columns:clamp(86px,22vw,120px) minmax(0,1fr);gap:14px;align-items:center;margin:2px 0 6px}
 .hello svg{width:100%;height:auto;display:block}
 .bubble{position:relative;background:var(--pic);border:3px solid var(--edge);border-radius:20px;padding:12px 16px;margin:0;font-weight:700}
 .bubble::before{content:"";position:absolute;left:-12px;top:calc(50% - 10px);border:10px solid transparent;border-right-color:var(--edge);border-left:0}
@@ -2466,33 +2466,24 @@ const BC=['#f2542d','#ffc93c','#2e9e5b','#7fd3f7','#ff8fb8','#9b7bea'];
 const table=(W,H)=>`<rect x="0" y="${H-34}" width="${W}" height="34" fill="#e0a54a"/><rect x="0" y="${H-34}" width="${W}" height="7" fill="#c98a33"/>`;
 
 const mascot=(m='wave')=>{
-  const K='#2a2118',H='#2b1a12',SK='#f0c39c',SH='#dda57c';
-  const brows=m==='sad'?'<path d="M37 55 Q46 58 55 61 M65 61 Q74 58 83 55" fill="none" stroke="'+H+'" stroke-width="6" stroke-linecap="round"/>'
-    :'<path d="M36 60 Q46 53 56 58 M64 58 Q74 53 84 60" fill="none" stroke="'+H+'" stroke-width="6" stroke-linecap="round"/>';
-  const eyes=m==='happy'||m==='cheer'?'<path d="M39 72 Q46 64 53 72 M67 72 Q74 64 81 72" fill="none" stroke="'+K+'" stroke-width="4.5" stroke-linecap="round"/>'
-    :'<ellipse cx="46" cy="72" rx="6.5" ry="5.5" fill="#fff" stroke="'+K+'" stroke-width="2"/><ellipse cx="74" cy="72" rx="6.5" ry="5.5" fill="#fff" stroke="'+K+'" stroke-width="2"/><circle cx="46.5" cy="72.5" r="4" fill="#4a2a17"/><circle cx="74.5" cy="72.5" r="4" fill="#4a2a17"/><circle cx="48" cy="71" r="1.5" fill="#fff"/><circle cx="76" cy="71" r="1.5" fill="#fff"/>';
-  const mouth=m==='sad'?'<path d="M51 99 Q60 92 69 99" fill="none" stroke="'+K+'" stroke-width="4" stroke-linecap="round"/>'
-    :m==='cheer'?'<path d="M48 89 Q60 112 72 89Z" fill="#b8402f" stroke="'+K+'" stroke-width="3.5" stroke-linejoin="round"/><path d="M54 100 Q60 105 66 100" fill="#ff8fa3"/>'
-    :m==='happy'?'<path d="M50 89 Q60 102 70 89Z" fill="#b8402f" stroke="'+K+'" stroke-width="3.5" stroke-linejoin="round"/>'
-    :'<path d="M51 92 Q60 99 69 92" fill="none" stroke="'+K+'" stroke-width="4" stroke-linecap="round"/>';
-  const armL=m==='cheer'?'M20 84 Q8 64 13 46':'M19 92 Q6 102 11 116',armR=m==='cheer'||m==='wave'?'M101 84 Q114 66 109 48':m==='happy'?'M101 90 Q117 86 118 70':'M101 92 Q114 102 109 116';
-  const hand=d=>{const e=d.split(' ').slice(-2).map(Number);return `<circle cx="${e[0]}" cy="${e[1]}" r="6.5" fill="${SK}" stroke="${K}" stroke-width="3"/>`};
-  const curls=[[27,40,9],[33,29,10],[43,20,11],[55,14,11],[67,13,11],[79,17,11],[89,26,10],[95,37,9],[40,33,9],[52,28,9],[64,26,9],[76,29,9],[86,36,8]];
-  const hair=curls.map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="${H}" stroke="${K}" stroke-width="2.5"/>`).join('')+curls.map(c=>`<path d="M${c[0]-c[2]*.45} ${c[1]-c[2]*.1} q${c[2]*.35} ${-c[2]*.5} ${c[2]*.7} 0" fill="none" stroke="#6b4530" stroke-width="2" stroke-linecap="round"/>`).join('');
-  const egg='M60 10 C88 10 106 54 106 84 C106 114 86 132 60 132 C34 132 14 114 14 84 C14 54 32 10 60 10Z';
-  return `<svg viewBox="0 0 120 150" aria-hidden="true"><defs><clipPath id="medinBody"><path d="${egg}"/></clipPath></defs><g class="bob">
-   <ellipse cx="60" cy="145" rx="34" ry="5" fill="#000" opacity=".12"/>
-   <path d="${armL}" fill="none" stroke="${K}" stroke-width="8" stroke-linecap="round"/><path d="${armL}" fill="none" stroke="#26262b" stroke-width="4" stroke-linecap="round"/>${hand(armL)}
-   <path d="${armR}" fill="none" stroke="${K}" stroke-width="8" stroke-linecap="round"/><path d="${armR}" fill="none" stroke="#26262b" stroke-width="4" stroke-linecap="round"/>${hand(armR)}
-   <ellipse cx="46" cy="137" rx="12" ry="6.5" fill="#fff" stroke="${K}" stroke-width="3"/><ellipse cx="74" cy="137" rx="12" ry="6.5" fill="#fff" stroke="${K}" stroke-width="3"/>
-   <ellipse cx="16" cy="78" rx="6" ry="9" fill="${SK}" stroke="${K}" stroke-width="3"/><ellipse cx="104" cy="78" rx="6" ry="9" fill="${SK}" stroke="${K}" stroke-width="3"/>
-   <g clip-path="url(#medinBody)"><path d="${egg}" fill="${SK}"/><path d="M88 34 C102 54 108 76 105 98 C100 120 86 131 66 133 C90 120 98 82 88 34Z" fill="${SH}"/>
-    <path d="M0 112 Q60 106 120 112 L120 150 L0 150Z" fill="#26262b"/><path d="M18 52 Q20 44 26 40 L26 58Z M102 52 Q100 44 94 40 L94 58Z" fill="#5a4030" opacity=".35"/><path d="M46 109 Q60 122 74 109" fill="${SK}" stroke="${K}" stroke-width="2.5"/></g>
-   <path d="${egg}" fill="none" stroke="${K}" stroke-width="3.5"/>
-   ${hair}${brows}${eyes}<ellipse cx="34" cy="88" rx="7" ry="4" fill="#e88f7a" opacity=".55"/><ellipse cx="86" cy="88" rx="7" ry="4" fill="#e88f7a" opacity=".55"/>
-   <path d="M58 76 Q55 84 60 86" fill="none" stroke="${SH}" stroke-width="3" stroke-linecap="round"/>${mouth}
-   ${m==='sad'?'<path d="M96 60 C90 70 92 76 97 76 C102 76 103 70 96 60Z" fill="#7fd3f7" stroke="'+K+'" stroke-width="2"/>':''}
-   ${m==='cheer'?'<path d="M8 22 l4 8 8 1-6 6 2 8-8-4-7 4 1-8-6-6 8-1Z" fill="#ffc93c" stroke="'+K+'" stroke-width="2"/><path d="M112 8 l3 6 6 1-4 4 1 6-6-3-5 3 1-6-4-4 6-1Z" fill="#ffa3c4" stroke="'+K+'" stroke-width="2"/>':''}
+  const eyes=m==='happy'||m==='cheer'?'<path d="M39 70 Q46 61 53 70 M67 70 Q74 61 81 70" fill="none" stroke="#2a2118" stroke-width="4.5" stroke-linecap="round"/>'
+    :'<circle cx="46" cy="70" r="6" fill="#2a2118"/><circle cx="74" cy="70" r="6" fill="#2a2118"/><circle cx="48" cy="68" r="2" fill="#fff"/><circle cx="76" cy="68" r="2" fill="#fff"/>';
+  const mouth=m==='sad'?'<path d="M50 97 Q60 87 70 97" fill="none" stroke="#2a2118" stroke-width="4" stroke-linecap="round"/>'
+    :m==='cheer'?'<path d="M47 86 Q60 112 73 86Z" fill="#c9392b" stroke="#2a2118" stroke-width="3.5" stroke-linejoin="round"/><path d="M53 98 Q60 104 67 98" fill="#ff8fa3"/>'
+    :'<path d="M49 86 Q60 100 71 86Z" fill="#c9392b" stroke="#2a2118" stroke-width="3.5" stroke-linejoin="round"/>';
+  const armL=m==='cheer'?'M18 78 Q6 60 12 44':'M17 88 Q4 98 9 112',armR=m==='cheer'||m==='wave'?'M103 78 Q116 62 110 44':m==='happy'?'M103 84 Q118 80 118 66':'M103 88 Q116 98 111 112';
+  const hand=(d)=>{const e=d.split(' ').slice(-2).map(Number);return `<circle cx="${e[0]}" cy="${e[1]}" r="6" fill="#fffaf0" stroke="#2a2118" stroke-width="3"/>`};
+  return `<svg viewBox="0 0 124 146" aria-hidden="true"><g class="bob">
+   <ellipse cx="62" cy="140" rx="34" ry="5" fill="#000" opacity=".12"/>
+   <path d="${armL}" fill="none" stroke="#2a2118" stroke-width="4.5" stroke-linecap="round"/>${hand(armL)}
+   <path d="${armR}" fill="none" stroke="#2a2118" stroke-width="4.5" stroke-linecap="round"/>${hand(armR)}
+   <ellipse cx="47" cy="133" rx="11" ry="6" fill="#ffb20f" stroke="#2a2118" stroke-width="3"/><ellipse cx="77" cy="133" rx="11" ry="6" fill="#ffb20f" stroke="#2a2118" stroke-width="3"/>
+   <path d="M62 8 C90 8 108 52 108 82 C108 112 88 130 62 130 C36 130 16 112 16 82 C16 52 34 8 62 8Z" fill="#fffaf0" stroke="#2a2118" stroke-width="3.5"/>
+   <path d="M88 30 C102 50 108 72 105 94 C100 116 86 127 66 129 C90 116 98 80 88 30Z" fill="#f1e4c8"/>
+   <ellipse cx="42" cy="38" rx="7" ry="13" transform="rotate(-24 42 38)" fill="#fff"/>
+   ${eyes}<ellipse cx="35" cy="86" rx="8" ry="4.5" fill="#ff9fb5" opacity=".8"/><ellipse cx="85" cy="86" rx="8" ry="4.5" fill="#ff9fb5" opacity=".8"/>${mouth}
+   ${m==='sad'?'<path d="M94 52 C88 62 90 68 95 68 C100 68 101 62 94 52Z" fill="#7fd3f7" stroke="#2a2118" stroke-width="2"/>':''}
+   ${m==='cheer'?'<path d="M10 22 l4 8 8 1-6 6 2 8-8-4-7 4 1-8-6-6 8-1Z" fill="#ffc93c" stroke="#2a2118" stroke-width="2"/><path d="M112 14 l3 6 6 1-4 4 1 6-6-3-5 3 1-6-4-4 6-1Z" fill="#ffa3c4" stroke="#2a2118" stroke-width="2"/>':''}
   </g></svg>`};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function confetti(n){
@@ -2547,7 +2538,7 @@ const miniHero=()=>{hero.className='hero mini';hero.innerHTML=`<div class="in"><
 function start(){
   bigHero('Was weißt du über Eiweiß?');
   app.innerHTML=`<span class="tag">5 Fragen · ca. 2 Minuten</span>
-   <div class="hello" style="margin-top:14px">${mascot('wave')}<p class="bubble"><b>Hallo, ich bin Medin!</b>Ich stecke voller Protein. Hilfst du mir bei 5 Fragen?</p></div>
+   <div class="hello" style="margin-top:14px">${mascot('wave')}<p class="bubble"><b>Hallo, ich bin Eiko!</b>Ich stecke voller Protein. Hilfst du mir bei 5 Fragen?</p></div>
    <div class="facts"><div><b>20</b><span>Aminosäuren</span></div><div><b>0,9 g</b><span>pro kg für Jugendliche</span></div><div><b>4 kcal</b><span>pro Gramm</span></div></div>
    <form id="f"><label for="nm">Dein Name fürs Ranking</label>
    <input type="text" id="nm" maxlength="30" required autocomplete="given-name" placeholder="z. B. Lea M." value="${esc(S.name)}">
