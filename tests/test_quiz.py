@@ -13,7 +13,8 @@ def make_client(monkeypatch, tmp_path):
 
 def test_quiz_submit_ranking_and_reset(monkeypatch, tmp_path):
     c = make_client(monkeypatch, tmp_path)
-    assert "Protein-Quiz" in c.get("/quiz/").text
+    page = c.get("/quiz/")
+    assert "Protein-Quiz" in page.text and page.headers["cache-control"] == "no-cache"
     r = c.post("/api/quiz/submit", json={"name": " Lea ", "answers": [1, 1, 1, 0, 0], "seconds": 40})
     assert r.status_code == 200 and r.json() == {"score": 5, "total": 5, "counted": True, "place": 1, "players": 1}
     c.post("/api/quiz/submit", json={"name": "Tom", "answers": [1, 0, 1, 0, 0], "seconds": 30})

@@ -116,7 +116,10 @@ async def check_password(request: Request, call_next):
         if not _password_ok(given):
             await asyncio.sleep(1.5)  # bremst Passwort-Raten aus
             return JSONResponse({"error": "Passwort erforderlich"}, status_code=401)
-    return await call_next(request)
+    response = await call_next(request)
+    if path.startswith("/quiz"):
+        response.headers["Cache-Control"] = "no-cache"  # Handys sollen nach einem Update sofort die neue Quiz-Seite laden
+    return response
 
 
 # --------------------------------------------------------------------------- Sitzungen
