@@ -17,8 +17,8 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;margin:0;overflow-x:clip}
-.hero{background:var(--band);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);text-align:center;position:relative}
+body{background-color:var(--bg);background-image:radial-gradient(color-mix(in srgb,var(--band) 45%,transparent) 1.6px,transparent 1.8px);background-size:24px 24px;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;margin:0;overflow-x:clip}
+.hero{background:radial-gradient(circle at 8% 18%,color-mix(in srgb,var(--band) 75%,#fff) 0 70px,transparent 71px),radial-gradient(circle at 93% 30%,color-mix(in srgb,var(--band) 75%,#fff) 0 110px,transparent 111px),radial-gradient(circle at 70% 4%,color-mix(in srgb,var(--band) 85%,#fff) 0 40px,transparent 41px),var(--band);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);text-align:center;position:relative}
 .hero .in{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 h1{font:700 clamp(40px,10vw,68px)/1.02 Fredoka,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
 .sub{font-weight:800;font-size:18px;margin:6px 0 0}
@@ -102,6 +102,20 @@ footer a{color:var(--soft)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}
 .tabs button{border:3px solid var(--edge);border-radius:99px;padding:6px 16px;background:var(--card);color:var(--ink);font:600 16px Fredoka,system-ui,sans-serif;cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--acc);color:#fff}
+.hello{display:grid;grid-template-columns:clamp(86px,22vw,120px) minmax(0,1fr);gap:14px;align-items:center;margin:2px 0 6px}
+.hello svg{width:100%;height:auto;display:block}
+.bubble{position:relative;background:var(--pic);border:3px solid var(--edge);border-radius:20px;padding:12px 16px;margin:0;font-weight:700}
+.bubble::before{content:"";position:absolute;left:-12px;top:calc(50% - 10px);border:10px solid transparent;border-right-color:var(--edge);border-left:0}
+.bubble::after{content:"";position:absolute;left:-7px;top:calc(50% - 7px);border:7px solid transparent;border-right-color:var(--pic);border-left:0}
+.bubble b{font:600 22px/1.2 Fredoka,system-ui,sans-serif;display:block;margin-bottom:2px}
+.fb .mas{flex:none;width:58px;margin:-6px 0 -8px -4px}
+.fb .mas svg{width:100%;height:auto;display:block}
+.drop{animation:drop .6s cubic-bezier(.3,1.5,.6,1) both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes drop{0%{transform:translateY(-60px) scale(.7);opacity:0}100%{transform:none;opacity:1}}
+#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.pic svg{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.drop,.pic svg{animation:none}}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .bob{animation:bob 1.6s ease-in-out infinite;transform-box:fill-box}
 @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
@@ -2451,9 +2465,41 @@ const bead=(x,y,r,c,cls='')=>`<g class="${cls}"><circle cx="${x}" cy="${y}" r="$
 const BC=['#f2542d','#ffc93c','#2e9e5b','#7fd3f7','#ff8fb8','#9b7bea'];
 const table=(W,H)=>`<rect x="0" y="${H-34}" width="${W}" height="34" fill="#e0a54a"/><rect x="0" y="${H-34}" width="${W}" height="7" fill="#c98a33"/>`;
 
+const mascot=(m='wave')=>{
+  const eyes=m==='happy'||m==='cheer'?'<path d="M39 70 Q46 61 53 70 M67 70 Q74 61 81 70" fill="none" stroke="#2a2118" stroke-width="4.5" stroke-linecap="round"/>'
+    :'<circle cx="46" cy="70" r="6" fill="#2a2118"/><circle cx="74" cy="70" r="6" fill="#2a2118"/><circle cx="48" cy="68" r="2" fill="#fff"/><circle cx="76" cy="68" r="2" fill="#fff"/>';
+  const mouth=m==='sad'?'<path d="M50 97 Q60 87 70 97" fill="none" stroke="#2a2118" stroke-width="4" stroke-linecap="round"/>'
+    :m==='cheer'?'<path d="M47 86 Q60 112 73 86Z" fill="#c9392b" stroke="#2a2118" stroke-width="3.5" stroke-linejoin="round"/><path d="M53 98 Q60 104 67 98" fill="#ff8fa3"/>'
+    :'<path d="M49 86 Q60 100 71 86Z" fill="#c9392b" stroke="#2a2118" stroke-width="3.5" stroke-linejoin="round"/>';
+  const armL=m==='cheer'?'M18 78 Q6 60 12 44':'M17 88 Q4 98 9 112',armR=m==='cheer'||m==='wave'?'M103 78 Q116 62 110 44':m==='happy'?'M103 84 Q118 80 118 66':'M103 88 Q116 98 111 112';
+  const hand=(d)=>{const e=d.split(' ').slice(-2).map(Number);return `<circle cx="${e[0]}" cy="${e[1]}" r="6" fill="#fffaf0" stroke="#2a2118" stroke-width="3"/>`};
+  return `<svg viewBox="0 0 124 146" aria-hidden="true"><g class="bob">
+   <ellipse cx="62" cy="140" rx="34" ry="5" fill="#000" opacity=".12"/>
+   <path d="${armL}" fill="none" stroke="#2a2118" stroke-width="4.5" stroke-linecap="round"/>${hand(armL)}
+   <path d="${armR}" fill="none" stroke="#2a2118" stroke-width="4.5" stroke-linecap="round"/>${hand(armR)}
+   <ellipse cx="47" cy="133" rx="11" ry="6" fill="#ffb20f" stroke="#2a2118" stroke-width="3"/><ellipse cx="77" cy="133" rx="11" ry="6" fill="#ffb20f" stroke="#2a2118" stroke-width="3"/>
+   <path d="M62 8 C90 8 108 52 108 82 C108 112 88 130 62 130 C36 130 16 112 16 82 C16 52 34 8 62 8Z" fill="#fffaf0" stroke="#2a2118" stroke-width="3.5"/>
+   <path d="M88 30 C102 50 108 72 105 94 C100 116 86 127 66 129 C90 116 98 80 88 30Z" fill="#f1e4c8"/>
+   <ellipse cx="42" cy="38" rx="7" ry="13" transform="rotate(-24 42 38)" fill="#fff"/>
+   ${eyes}<ellipse cx="35" cy="86" rx="8" ry="4.5" fill="#ff9fb5" opacity=".8"/><ellipse cx="85" cy="86" rx="8" ry="4.5" fill="#ff9fb5" opacity=".8"/>${mouth}
+   ${m==='sad'?'<path d="M94 52 C88 62 90 68 95 68 C100 68 101 62 94 52Z" fill="#7fd3f7" stroke="#2a2118" stroke-width="2"/>':''}
+   ${m==='cheer'?'<path d="M10 22 l4 8 8 1-6 6 2 8-8-4-7 4 1-8-6-6 8-1Z" fill="#ffc93c" stroke="#2a2118" stroke-width="2"/><path d="M112 14 l3 6 6 1-4 4 1 6-6-3-5 3 1-6-4-4 6-1Z" fill="#ffa3c4" stroke="#2a2118" stroke-width="2"/>':''}
+  </g></svg>`};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confetti(n){
+  if(RM)return;let c=document.getElementById('cf');
+  if(!c){c=document.createElement('canvas');c.id='cf';document.body.appendChild(c)}
+  const x=c.getContext('2d'),W=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio,d=devicePixelRatio;
+  const cols=['#f2542d','#ffc93c','#2e9e5b','#7fd3f7','#ff8fb8','#9b7bea'];
+  const ps=Array.from({length:n},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.45,vx:(Math.random()-.5)*16*d,vy:(-Math.random()*16-6)*d,r:(4+Math.random()*5)*d,a:Math.random()*6,va:(Math.random()-.5)*.4,c:cols[Math.floor(Math.random()*6)]}));
+  let t=0;const step=()=>{x.clearRect(0,0,W,H);t++;
+    ps.forEach(p=>{p.vy+=.45*d;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});
+    if(t<140)requestAnimationFrame(step);else x.clearRect(0,0,W,H)};
+  requestAnimationFrame(step);
+}
 const PIC={
  scene(){const W=1200,H=240,y=H-38;return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${table(W,H)}
-  ${g(130,y,1.05,nuts())}${g(290,y,1,milk())}${g(470,y,1.1,cheese())}${g(640,y+4,1.25,lentils())}${g(830,y,1.1,egg())}${g(1000,y,1,tofu())}${g(1110,y,.85,fish())}</svg>`},
+  ${[[130,y,1.05,nuts()],[290,y,1,milk()],[470,y,1.1,cheese()],[640,y+4,1.25,lentils()],[830,y,1.1,egg()],[1000,y,1,tofu()],[1110,y,.85,fish()]].map((it,i)=>g(it[0],it[1],it[2],`<g class="drop" style="animation-delay:${(i*.09).toFixed(2)}s">${it[3]}</g>`)).join('')}</svg>`},
  chain(){let s='',pts=[];for(let i=0;i<11;i++){const x=40+i*34,y=110+Math.sin(i*.9)*46;pts.push([x,y])}
   s+=`<path d="M${pts.map(p=>p.join(' ')).join(' L')}" fill="none" stroke="${K}" stroke-width="4"/>`;
   pts.forEach((p,i)=>s+=bead(p[0],p[1],15,BC[i%6]));
@@ -2492,8 +2538,7 @@ const miniHero=()=>{hero.className='hero mini';hero.innerHTML=`<div class="in"><
 function start(){
   bigHero('Was weißt du über Eiweiß?');
   app.innerHTML=`<span class="tag">5 Fragen · ca. 2 Minuten</span>
-   <h2>Teste dein Wissen über Proteine!</h2>
-   <p style="margin:0">Tippe bei jeder Frage auf die richtige Antwort. Du siehst sofort, ob sie stimmt, und bekommst eine kurze Erklärung.</p>
+   <div class="hello" style="margin-top:14px">${mascot('wave')}<p class="bubble"><b>Hallo, ich bin Eiko!</b>Ich stecke voller Protein. Hilfst du mir bei 5 Fragen?</p></div>
    <div class="facts"><div><b>20</b><span>Aminosäuren</span></div><div><b>0,9 g</b><span>pro kg für Jugendliche</span></div><div><b>4 kcal</b><span>pro Gramm</span></div></div>
    <form id="f"><label for="nm">Dein Name fürs Ranking</label>
    <input type="text" id="nm" maxlength="30" required autocomplete="given-name" placeholder="z. B. Lea M." value="${esc(S.name)}">
@@ -2510,17 +2555,19 @@ function question(){
   app.innerHTML=`<div class="pic">${PIC[q.p]()}</div><span class="tag">Frage ${i+1} von ${Q.length}</span><h2>${q.q}</h2>
    <div class="opts">${q.o.map((o,k)=>{let c='';if(done)c=k===q.a?'ok':(k===a?'no':'dim');
      return `<button class="opt ${c}" data-k="${k}" ${done?'disabled':''}><b>${L[k]}</b>${o}</button>`}).join('')}</div>
-   ${done?`<div class="fb ${right?'ok':'no'}" role="status"><i>${right?'✓':'✗'}</i><div><strong>${right?'Richtig!':'Leider falsch.'}</strong>${q.e}</div></div>
+   ${done?`<div class="fb ${right?'ok':'no'}" role="status"><span class="mas">${mascot(right?'happy':'sad')}</span><div><strong>${right?'Richtig!':'Leider falsch.'}</strong>${q.e}</div></div>
    <button class="btn" id="nx">${i<Q.length-1?'Nächste Frage →':'Zum Ergebnis →'}</button>`:''}`;
-  app.querySelectorAll('.opt:not(:disabled)').forEach(b=>b.onclick=()=>{S.ans[i]=+b.dataset.k;if(S.ans.length===Q.length)S.secs=(Date.now()-S.t0)/1000;render();document.getElementById('nx')?.focus({preventScroll:true})});
+  app.querySelectorAll('.opt:not(:disabled)').forEach(b=>b.onclick=()=>{S.ans[i]=+b.dataset.k;if(S.ans.length===Q.length)S.secs=(Date.now()-S.t0)/1000;render();if(S.ans[i]===q.a)confetti(45);document.getElementById('nx')?.focus({preventScroll:true})});
   const nx=document.getElementById('nx');if(nx)nx.onclick=()=>{S.step++;if(S.step>=Q.length)submit();render();window.scrollTo(0,0)};
 }
 
 function result(){
   miniHero();
+  if(score()>=3)setTimeout(()=>confetti(160),250);
   const p=score(),msg=p===5?'Perfekt! Du bist ein Protein-Profi.':p>=3?'Gut gemacht!':'Schau dir die Lösungen noch einmal an.';
   app.innerHTML=`<div class="score">${PIC.medal(p)}<div><span class="tag">${S.name?esc(S.name)+', dein':'Dein'} Ergebnis</span>
-   <div class="big">${p}<small> von ${Q.length} richtig</small></div><h2 style="margin:6px 0 0">${msg}</h2></div></div>
+   <div class="big">${p}<small> von ${Q.length} richtig</small></div></div></div>
+   <div class="hello" style="margin-top:16px">${mascot(p>=3?'cheer':'sad')}<p class="bubble"><b>${msg}</b>${p===5?'Alle Fragen richtig, stark!':p>=3?'Fast alles gewusst. Unten siehst du, was noch fehlte.':'Kein Problem, beim nächsten Mal klappt es besser.'}</p></div>
    <div class="rev">${Q.map((q,i)=>{const y=S.ans[i]===q.a;return `<div class="${y?'y':'n'}"><i>${y?'✓':'✗'}</i><span><b>${q.q}</b><br>Richtig: ${L[q.a]}) ${q.o[q.a]}${y?'':` · Deine Antwort: ${L[S.ans[i]]}) ${q.o[S.ans[i]]}`}</span></div>`}).join('')}</div>
    <div class="place" id="place" role="status">${placeText()}</div>
    <button class="btn ghost" id="again">Nochmal spielen</button>`;
