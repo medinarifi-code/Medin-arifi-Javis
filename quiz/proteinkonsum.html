@@ -1,75 +1,95 @@
 <title>Protein-Quiz</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday, for a school class on phones
-   IDEA a nutrition-facts label: heavy black rules, bold figures, the protein chain you build
-   PICTURE a chain of five amino-acid beads that fills green/red as you answer
-   COLOUR white ground, black ink, egg-yolk #ffb703 lead, lentil #e85d04 accent, green/red for feedback
-   TYPE Archivo 900 for figures and titles + Archivo text
-   LAYOUT one centred column (max 560px) like a label; on laptop the same column with air around it */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111110);--ink:light-dark(#111110,#f4f2ec);--soft:light-dark(#5c5a55,#b3afa6);--yolk:light-dark(#ffb703,#ffc233);--lent:light-dark(#c94a00,#ff8a3d);--ok:light-dark(#137a43,#4ccf86);--okbg:light-dark(#e3f5ea,#123522);--no:light-dark(#c1121f,#ff6b6b);--nobg:light-dark(#fde4e4,#3a1416);--card:light-dark(#fff,#1b1a18);--line:light-dark(#111110,#f4f2ec)}
+/* VOICE everyday school quiz, bright and friendly, played on phones
+   IDEA a lunch table of protein foods drawn as stickers; every question has its own sticker picture
+   PICTURE start: a full-width table scene (egg, cheese, lentils, salmon, milk, tofu, nuts); questions: one drawing each
+   COLOUR egg-yolk band #ffc93c, white cards, ink #2a2118, lentil orange #f2542d, leaf green #2e9e5b
+   TYPE Fredoka (rounded display) + Nunito text
+   LAYOUT yellow band with title and scene, card overlapping it, one column max 640px; phone the same, stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fff4d6,#1a150e);--band:light-dark(#ffc93c,#5a4108);--card:light-dark(#ffffff,#26201a);--ink:light-dark(#2a2118,#fbf3e4);--soft:light-dark(#6d5f4e,#c9bba6);--pic:light-dark(#fff3cf,#3a2f20);--acc:light-dark(#e2471f,#ff8a5c);--ok:light-dark(#23874c,#5bd68e);--okbg:light-dark(#e2f6e9,#163626);--no:light-dark(#d0332b,#ff7a72);--nobg:light-dark(#fde5e3,#3d1a18);--edge:light-dark(#2a2118,#0d0a06)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{min-height:100%}
-body{background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,system-ui,sans-serif;margin:0;overflow-x:clip}
-.wrap{max-width:600px;margin:0 auto;padding-block:clamp(16px,4vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-.label{border:3px solid var(--line);background:var(--card);padding:18px 18px 20px}
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:10px solid var(--line);padding-bottom:6px}
-h1{font-weight:900;font-size:clamp(32px,8vw,46px);line-height:1.02;letter-spacing:-.02em;margin:0}
-.top span{font-weight:600;color:var(--soft);white-space:nowrap}
-.chain{height:96px;margin:14px 0 4px}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;margin:0;overflow-x:clip}
+.hero{background:var(--band);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);text-align:center;position:relative}
+.hero .in{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font:700 clamp(40px,10vw,68px)/1.02 Fredoka,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+.sub{font-weight:800;font-size:18px;margin:6px 0 0}
+.scene{height:clamp(150px,30vw,230px);margin-top:10px}
+.scene svg{width:100%;height:100%;display:block}
+.mini h1{font-size:clamp(28px,7vw,38px)}
+.chain{max-width:520px;margin:8px auto 0;height:64px}
 .chain svg{width:100%;height:100%;display:block}
-.rule{border-top:4px solid var(--line);margin:12px 0}
-.thin{border-top:1px solid var(--line);margin:10px 0}
-.qn{font-weight:800;color:var(--lent);font-size:15px}
-h2{font-weight:800;font-size:clamp(23px,5.6vw,29px);line-height:1.15;letter-spacing:-.01em;margin:4px 0 16px}
-.opts{display:grid;gap:10px}
-.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:10px 14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 19px Archivo,system-ui,sans-serif;text-align:left;cursor:pointer;border-radius:0}
-.opt b{display:grid;place-items:center;flex:none;width:38px;height:38px;border:2px solid var(--line);font-weight:900;font-size:18px}
-.opt:hover:not(:disabled){background:color-mix(in srgb,var(--yolk) 25%,var(--card))}
-.opt:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--lent);outline-offset:2px}
+.hero.mini{padding-bottom:64px}
+.hero.big{padding-bottom:0}
+.wrap{max-width:640px;margin:0 auto;padding-bottom:40px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.card{background:var(--card);border:3px solid var(--edge);border-radius:26px;box-shadow:6px 6px 0 var(--edge);padding:clamp(18px,4vw,28px);position:relative}
+.mini+.wrap .card{margin-top:-48px}
+.big+.wrap .card{margin-top:22px}
+.pic{background:var(--pic);border-radius:18px;height:clamp(170px,38vw,220px);margin-bottom:16px;overflow:hidden}
+.pic svg{width:100%;height:100%;display:block}
+.tag{display:inline-block;background:var(--acc);color:#fff;font:600 15px Fredoka,system-ui,sans-serif;padding:3px 12px;border-radius:99px}
+h2{font:600 clamp(24px,5.6vw,31px)/1.18 Fredoka,system-ui,sans-serif;margin:10px 0 16px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 16px;border:3px solid var(--edge);border-radius:18px;background:var(--card);color:var(--ink);font:700 20px Nunito,system-ui,sans-serif;text-align:left;cursor:pointer;box-shadow:0 4px 0 var(--edge);transition:transform .1s,box-shadow .1s}
+.opt b{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;font:700 20px Fredoka,system-ui,sans-serif;color:#2a2118}
+.opt:nth-child(1) b{background:#ffc93c}.opt:nth-child(2) b{background:#7fd3f7}.opt:nth-child(3) b{background:#ffa3c4}
+.opt:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 0 var(--edge)}
+.opt:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.opt:focus-visible,.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .opt:disabled{cursor:default}
-.opt.ok{background:var(--okbg);border-color:var(--ok)}
-.opt.ok b{background:var(--ok);border-color:var(--ok);color:#fff}
-.opt.no{background:var(--nobg);border-color:var(--no)}
-.opt.no b{background:var(--no);border-color:var(--no);color:#fff}
+.opt.ok{background:var(--okbg);border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}
+.opt.ok b{background:var(--ok);color:#fff}
+.opt.no{background:var(--nobg);border-color:var(--no);box-shadow:0 4px 0 var(--no)}
+.opt.no b{background:var(--no);color:#fff}
 .opt.dim{opacity:.45}
-.fb{margin-top:14px;padding:12px 14px;font-weight:600;border-left:8px solid}
-.fb.ok{border-color:var(--ok);background:var(--okbg)}
-.fb.no{border-color:var(--no);background:var(--nobg)}
-.fb strong{font-weight:900}
-.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:56px;padding:0 26px;border:0;background:var(--ink);color:var(--bg);font:800 19px Archivo,system-ui,sans-serif;cursor:pointer;width:100%;margin-top:16px}
-.btn:hover{background:var(--lent);color:#fff}
-.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
-.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:0}
-.row .v{font-weight:900;white-space:nowrap}
-.big{font-weight:900;font-size:clamp(64px,18vw,96px);line-height:1;letter-spacing:-.03em}
-.big small{font-size:.4em;color:var(--soft)}
-.note{color:var(--soft);font-size:15px}
+.fb{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 16px;border-radius:16px;font-weight:700}
+.fb i{font-style:normal;flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;font:700 20px Fredoka,system-ui,sans-serif}
+.fb.ok{background:var(--okbg)}.fb.ok i{background:var(--ok)}
+.fb.no{background:var(--nobg)}.fb.no i{background:var(--no)}
+.fb strong{font:600 19px Fredoka,system-ui,sans-serif;display:block}
+.btn{display:flex;justify-content:center;align-items:center;min-height:60px;padding:0 26px;border:3px solid var(--edge);border-radius:99px;background:var(--acc);color:#fff;font:600 21px Fredoka,system-ui,sans-serif;cursor:pointer;width:100%;margin-top:18px;box-shadow:0 5px 0 var(--edge)}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--edge)}
+.btn.ghost{background:var(--card);color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.facts div{background:var(--pic);border-radius:16px;padding:12px 8px;text-align:center}
+.facts b{display:block;font:700 30px/1.1 Fredoka,system-ui,sans-serif;color:var(--acc)}
+.facts span{font-size:14px;font-weight:700}
 label{font-weight:800;display:block;margin-bottom:6px}
-input[type=text]{width:100%;font:16px Archivo,system-ui,sans-serif;padding:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:0}
-.rev{display:grid;gap:8px;margin-top:6px}
-.rev div{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;font-size:16px}
-.rev i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;font-weight:900;color:#fff}
+input[type=text]{width:100%;font:16px Nunito,system-ui,sans-serif;padding:13px 16px;border:3px solid var(--edge);border-radius:14px;background:var(--card);color:var(--ink)}
+.score{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.medal{width:clamp(110px,28vw,150px)}
+.big{font:700 clamp(58px,15vw,84px)/1 Fredoka,system-ui,sans-serif}
+.big small{font-size:.38em;color:var(--soft)}
+.rev{display:grid;gap:10px;margin-top:18px}
+.rev div{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;font-size:16px;padding:10px 12px;border-radius:14px;background:var(--pic)}
+.rev i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:700 18px Fredoka,system-ui,sans-serif;color:#fff}
 .rev .y i{background:var(--ok)}.rev .n i{background:var(--no)}
-#qr{background:#fff;padding:16px;display:grid;place-items:center;border:3px solid var(--line);margin:14px 0}
-#qr svg{display:block;width:min(100%,420px);height:auto}
-.sol .row{flex-wrap:wrap}
-.sol .v{white-space:normal}
-.url{overflow-wrap:anywhere;font-weight:600;font-size:15px}
-footer{text-align:center;margin-top:16px;font-size:14px}
+.note{color:var(--soft);font-size:15px;font-weight:700;text-align:center;margin:14px 0 0}
+.qrbox{background:#fff;border:3px solid var(--edge);border-radius:20px;padding:14px;display:grid;place-items:center;margin:14px auto;max-width:440px}
+.qrbox svg{display:block;width:100%;height:auto}
+.url{overflow-wrap:anywhere;font-weight:700;font-size:15px;text-align:center;color:var(--soft)}
+.sol{display:grid;gap:8px;margin-top:10px}
+.sol div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:10px 12px;border-radius:12px;background:var(--pic);font-size:16px}
+.sol b{color:var(--ok)}
+hr{border:0;border-top:2px dashed var(--soft);margin:20px 0;opacity:.5}
+footer{text-align:center;margin-top:22px;font-weight:700;font-size:15px}
 footer a{color:var(--soft)}
-@keyframes pulse{50%{r:20}}
-.cur{animation:pulse 1.4s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.cur{animation:none}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.bob{animation:bob 1.6s ease-in-out infinite;transform-box:fill-box}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.fb,.opt.ok b{animation:pop .3s ease-out}
+@media(prefers-reduced-motion:reduce){.bob,.fb,.opt.ok b{animation:none}}
+@media(max-width:420px){.facts b{font-size:24px}.score{grid-template-columns:1fr;justify-items:center;text-align:center}}
 </style>
 
+<header class="hero" id="hero"></header>
 <div class="wrap">
-  <main class="label" id="app"></main>
+  <main class="card" id="app"></main>
   <footer id="foot"></footer>
 </div>
 
@@ -2377,87 +2397,122 @@ var qrcode = function() {
 <script>
 {
 const Q=[
- {q:"Woraus bestehen Proteine?",o:["Fettsäuren","Aminosäuren","Zucker"],a:1,e:"Aminosäuren sind die Bausteine von Proteinen."},
- {q:"Wie viele Aminosäuren sind essenziell?",o:["3","9","20"],a:1,e:"9 Aminosäuren muss man mit dem Essen aufnehmen. Insgesamt gibt es 20."},
- {q:"Du wiegst 50 kg. Wie viel Protein brauchst du ungefähr am Tag?",o:["20 g","45 g","100 g"],a:1,e:"50 × 0,9 g = 45 g Protein am Tag."},
- {q:"Was ist eine pflanzliche Eiweißquelle?",o:["Linsen","Quark","Lachs"],a:0,e:"Linsen sind Hülsenfrüchte. Quark und Lachs sind tierisch."},
- {q:"Wie viel Energie hat 1 Gramm Protein?",o:["4 kcal","9 kcal","0 kcal"],a:0,e:"1 Gramm Protein hat ungefähr 4 kcal."}
+ {q:"Woraus bestehen Proteine?",o:["Fettsäuren","Aminosäuren","Zucker"],a:1,e:"Aminosäuren sind die Bausteine von Proteinen, wie Perlen an einer Kette.",p:"chain"},
+ {q:"Wie viele Aminosäuren sind essenziell?",o:["3","9","20"],a:1,e:"9 der 20 Aminosäuren muss man mit dem Essen aufnehmen. Der Körper kann sie nicht selbst herstellen.",p:"twenty"},
+ {q:"Du wiegst 50 kg. Wie viel Protein brauchst du ungefähr am Tag?",o:["20 g","45 g","100 g"],a:1,e:"Jugendliche brauchen 0,9 g pro kg: 50 × 0,9 g = 45 g am Tag.",p:"scale"},
+ {q:"Was ist eine pflanzliche Eiweißquelle?",o:["Linsen","Quark","Lachs"],a:0,e:"Linsen sind Hülsenfrüchte. Quark und Lachs kommen vom Tier.",p:"three"},
+ {q:"Wie viel Energie hat 1 Gramm Protein?",o:["4 kcal","9 kcal","0 kcal"],a:0,e:"1 Gramm Protein hat ungefähr 4 kcal. Fett hat mehr als doppelt so viel: 9 kcal.",p:"energy"}
 ];
 const L=["A","B","C"];
-const app=document.getElementById('app'),foot=document.getElementById('foot');
+const hero=document.getElementById('hero'),app=document.getElementById('app'),foot=document.getElementById('foot');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S={step:-1,ans:[],name:""};
 
+/* ---------- sticker drawings (ink outline, flat shading) ---------- */
+const K='#2a2118',SW='stroke="#2a2118" stroke-width="3" stroke-linejoin="round"';
+const g=(x,y,s,b,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${b}</g>`;
+const shadow=(w)=>`<ellipse cx="0" cy="4" rx="${w}" ry="${w*.16}" fill="#000" opacity=".13"/>`;
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const egg=()=>shadow(56)+`<path d="M-52 -6 C-60 -40 -20 -52 6 -44 C40 -56 66 -28 52 -6 C62 14 20 10 0 6 C-24 12 -58 14 -52 -6Z" fill="#fffdf6" ${SW}/><circle cx="2" cy="-22" r="19" fill="#ffb20f" ${SW}/><ellipse cx="-5" cy="-29" rx="6" ry="4" fill="#fff" opacity=".75"/>`;
+const cheese=()=>shadow(58)+`<path d="M-56 0 L52 0 L52 -44 L-56 -26Z" fill="#ffd34d" ${SW}/><path d="M-56 -26 L52 -44 L30 -64Z" fill="#ffe58a" ${SW}/><circle cx="-24" cy="-14" r="7" fill="#e8b22a"/><circle cx="14" cy="-24" r="9" fill="#e8b22a"/><circle cx="36" cy="-10" r="5" fill="#e8b22a"/><circle cx="20" cy="-52" r="4" fill="#f0c53c"/>`;
+const lentils=(n=46)=>{seed=11;let d='';for(let i=0;i<n;i++){const a=rnd()*Math.PI,r=Math.sqrt(rnd()),x=(Math.cos(a)*50*r).toFixed(1),y=(-12-Math.sin(a)*16*r).toFixed(1);d+=`<ellipse cx="${x}" cy="${y}" rx="6" ry="4.2" transform="rotate(${(rnd()*180).toFixed(0)} ${x} ${y})" fill="${['#f2542d','#ff7b3d','#d9441c'][i%3]}" stroke="#a8300f" stroke-width="1"/>`}
+  return shadow(62)+`<g transform="translate(0 -30)"><ellipse cx="0" cy="-12" rx="58" ry="20" fill="#e1562a" ${SW}/>${d}<path d="M-64 -12 L64 -12 C60 22 34 34 0 34 C-34 34 -60 22 -64 -12Z" fill="#3e82c9" ${SW}/><path d="M-52 -2 C-40 4 -20 6 0 6" fill="none" stroke="#9cc8f0" stroke-width="5" stroke-linecap="round"/></g>`};
+const fish=()=>shadow(70)+`<g transform="translate(0 -32)"><path d="M58 0 L84 -24 L80 0 L84 24Z" fill="#ff7f5c" ${SW}/><path d="M-70 0 C-40 -38 30 -36 60 0 C30 36 -40 38 -70 0Z" fill="#ff9a76" ${SW}/><path d="M-18 -26 C-8 -8 -8 8 -18 26 M6 -26 C16 -8 16 8 6 26 M30 -20 C38 -6 38 6 30 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/><circle cx="-46" cy="-6" r="6" fill="#fff" ${SW}/><circle cx="-45" cy="-6" r="2.5" fill="${K}"/><path d="M-30 -30 C-10 -44 10 -42 24 -32" fill="none" stroke="#ff7f5c" stroke-width="6" stroke-linecap="round"/></g>`;
+const milk=()=>shadow(30)+`<path d="M-26 -96 L26 -96 L22 0 L-22 0Z" fill="#d7efff" ${SW}/><path d="M-24.5 -70 L24.5 -70 L22 -2 L-22 -2Z" fill="#fff"/><path d="M-24.5 -70 C-12 -76 12 -64 24.5 -70" fill="none" stroke="#c7e3f5" stroke-width="3"/><path d="M-26 -96 L26 -96 L22 0 L-22 0Z" fill="none" ${SW}/><path d="M-14 -88 L-12 -12" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>`;
+const tofu=()=>shadow(44)+`<path d="M-40 -10 L0 6 L0 -40 L-40 -56Z" fill="#efe6c8" ${SW}/><path d="M0 6 L42 -12 L42 -58 L0 -40Z" fill="#dcd0a8" ${SW}/><path d="M-40 -56 L0 -40 L42 -58 L2 -72Z" fill="#fbf5e0" ${SW}/>`;
+const nut=(r)=>g(0,0,1,`<ellipse cx="0" cy="0" rx="17" ry="11" fill="#c9844a" ${SW}/><path d="M-10 -2 C-2 -6 6 -6 12 -1" fill="none" stroke="#a5652f" stroke-width="2.5"/>`,r);
+const nuts=()=>shadow(40)+g(-18,-10,1,nut(20))+g(16,-10,1,nut(-25))+g(0,-26,1,nut(5));
+const quark=()=>shadow(46)+`<path d="M-42 -70 L42 -70 L34 0 L-34 0Z" fill="#fff" ${SW}/><path d="M-39.5 -48 L39.5 -48 L36.6 -24 L-36.6 -24Z" fill="#4a9be0"/><text x="0" y="-31" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="15" fill="#fff">QUARK</text><path d="M-42 -70 L42 -70 L34 0 L-34 0Z" fill="none" ${SW}/><ellipse cx="0" cy="-72" rx="46" ry="9" fill="#cfe6fa" ${SW}/>`;
+const bead=(x,y,r,c,cls='')=>`<g class="${cls}"><circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${SW}/><circle cx="${x-r*.32}" cy="${y-r*.34}" r="${r*.28}" fill="#fff" opacity=".7"/></g>`;
+const BC=['#f2542d','#ffc93c','#2e9e5b','#7fd3f7','#ff8fb8','#9b7bea'];
+const table=(W,H)=>`<rect x="0" y="${H-34}" width="${W}" height="34" fill="#e0a54a"/><rect x="0" y="${H-34}" width="${W}" height="7" fill="#c98a33"/>`;
+
+const PIC={
+ scene(){const W=1200,H=240,y=H-38;return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${table(W,H)}
+  ${g(130,y,1.05,nuts())}${g(290,y,1,milk())}${g(470,y,1.1,cheese())}${g(640,y+4,1.25,lentils())}${g(830,y,1.1,egg())}${g(1000,y,1,tofu())}${g(1110,y,.85,fish())}</svg>`},
+ chain(){let s='',pts=[];for(let i=0;i<11;i++){const x=40+i*34,y=110+Math.sin(i*.9)*46;pts.push([x,y])}
+  s+=`<path d="M${pts.map(p=>p.join(' ')).join(' L')}" fill="none" stroke="${K}" stroke-width="4"/>`;
+  pts.forEach((p,i)=>s+=bead(p[0],p[1],15,BC[i%6]));
+  return `<svg viewBox="0 0 420 210" aria-label="Eine Kette aus bunten Perlen">${s}${g(338,60,1,`<circle r="34" fill="#fff" ${SW}/><text y="16" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="46" fill="${K}">?</text><path d="M-14 30 L-26 48 L4 33" fill="#fff" ${SW}/>`)}</svg>`},
+ twenty(){let s='';for(let i=0;i<20;i++){const c=i%5,r=Math.floor(i/5);s+=bead(70+c*48,40+r*44,16,'#d9cfbf')}
+  return `<svg viewBox="0 0 420 210" aria-label="20 graue Perlen, wie viele davon sind essenziell?">${s}${g(352,104,1,`<circle r="42" fill="${'#ffc93c'}" ${SW}/><text y="-2" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="22" fill="${K}">20</text><text y="20" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="12" fill="${K}">insgesamt</text>`)}</svg>`},
+ scale(){return `<svg viewBox="0 0 420 210" aria-label="Eine Waage zeigt 50 kg, daneben ein Teller mit Fragezeichen">
+  ${g(130,180,1,shadow(92)+`<rect x="-92" y="-36" width="184" height="36" rx="14" fill="#5fc3c9" ${SW}/><rect x="-44" y="-30" width="88" height="22" rx="6" fill="#163a3d" ${SW}/><text x="0" y="-13" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="17" fill="#8dfc9c">50 kg</text>`)}
+  ${g(130,98,1,`<circle r="34" fill="#ffd8b5" ${SW}/><circle cx="-11" cy="-4" r="4" fill="${K}"/><circle cx="11" cy="-4" r="4" fill="${K}"/><path d="M-10 11 C-4 17 4 17 10 11" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/><path d="M-34 -4 C-36 -36 36 -40 34 -6 C22 -22 -18 -24 -34 -4Z" fill="#6b4a2b" ${SW}/>`)}
+  ${g(318,150,1,shadow(80)+`<ellipse cx="0" cy="-10" rx="80" ry="22" fill="#fff" ${SW}/><ellipse cx="0" cy="-12" rx="54" ry="13" fill="#f1ece2"/>`)}
+  ${g(318,90,1,`<text x="0" y="0" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="44" fill="${K}">? g</text>`)}
+  <text x="226" y="40" font-family="Fredoka,sans-serif" font-weight="600" font-size="16" fill="${K}">Protein pro Tag</text></svg>`},
+ three(){const lab=(x,t,c)=>g(x,196,1,`<circle r="15" fill="${c}" ${SW}/><text y="6" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="17" fill="${K}">${t}</text>`);
+  return `<svg viewBox="0 0 420 215" aria-label="A Linsen, B Quark, C Lachs">${g(72,160,1,lentils())}${g(210,160,1,quark())}${g(342,160,.9,fish())}${lab(72,'A','#ffc93c')}${lab(210,'B','#7fd3f7')}${lab(342,'C','#ffa3c4')}</svg>`},
+ energy(){return `<svg viewBox="0 0 420 210" aria-label="Ein Gramm Protein und eine Batterie mit Fragezeichen">
+  ${g(110,170,1.1,shadow(46)+`<path d="M-36 -8 L0 8 L0 -30 L-36 -46Z" fill="#ffb3c9" ${SW}/><path d="M0 8 L38 -8 L38 -46 L0 -30Z" fill="#ff8fb2" ${SW}/><path d="M-36 -46 L0 -30 L38 -46 L2 -62Z" fill="#ffd3e0" ${SW}/><text x="2" y="-40" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="16" fill="${K}" transform="skewX(0)">1 g</text>`)}
+  <path d="M178 110 L232 110" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M222 98 L236 110 L222 122" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  ${g(322,110,1,`<rect x="-62" y="-36" width="118" height="72" rx="14" fill="#fff" ${SW}/><rect x="56" y="-14" width="12" height="28" rx="4" fill="${K}"/><rect x="-52" y="-26" width="44" height="52" rx="7" fill="#2e9e5b"/><path d="M14 -22 L-2 4 L10 4 L2 24 L24 -6 L12 -6 L20 -22Z" fill="#ffc93c" ${SW}/>`)}
+  <text x="322" y="178" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="24" fill="${K}">? kcal</text></svg>`},
+ medal(p){const c=p===5?'#ffc93c':p>=3?'#d8dde3':'#e3a26b';return `<svg viewBox="0 0 160 190" class="medal" aria-hidden="true"><path d="M50 0 L80 70 L110 0Z" fill="#f2542d" ${SW}/><path d="M30 0 L62 74 L80 70 L50 0Z" fill="#3e82c9" ${SW}/><path d="M130 0 L98 74 L80 70 L110 0Z" fill="#3e82c9" ${SW}/><circle cx="80" cy="120" r="58" fill="${c}" ${SW}/><circle cx="80" cy="120" r="44" fill="none" stroke="#fff" stroke-width="4" opacity=".6"/><text x="80" y="138" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="50" fill="${K}">${p}</text></svg>`}
+};
+
 function chain(){
-  const n=Q.length,W=560,H=96,pad=34,gap=(W-2*pad)/(n-1);
-  let s=`<svg viewBox="0 0 ${W} ${H}" aria-label="Fortschritt: ${S.ans.length} von ${n} beantwortet">`;
-  s+=`<path d="M${pad} ${H/2} ${Array.from({length:n-1},(_,i)=>`Q${pad+gap*i+gap/2} ${i%2?H/2+22:H/2-22} ${pad+gap*(i+1)} ${H/2}`).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="4"/>`;
-  for(let i=0;i<n;i++){
-    const x=pad+gap*i,a=S.ans[i];
-    const f=a===undefined?'var(--card)':(a===Q[i].a?'var(--ok)':'var(--no)');
-    const cur=i===S.step&&a===undefined;
-    s+=`<circle cx="${x}" cy="${H/2}" r="${cur?18:16}" fill="${cur?'var(--yolk)':f}" stroke="var(--ink)" stroke-width="3" ${cur?'class="cur"':''}/>`;
-    s+=`<text x="${x}" y="${H/2+6}" text-anchor="middle" font-weight="900" font-size="17" fill="${a===undefined?'var(--ink)':'#fff'}" font-family="Archivo,sans-serif">${a===undefined?i+1:(a===Q[i].a?'✓':'✗')}</text>`;
-  }
-  return `<div class="chain">${s}</svg></div>`;
+  const n=Q.length,W=520,H=64,pad=30,gap=(W-2*pad)/(n-1);
+  let s=`<path d="M${pad} ${H/2} ${Array.from({length:n-1},(_,i)=>`Q${pad+gap*i+gap/2} ${i%2?H/2+16:H/2-16} ${pad+gap*(i+1)} ${H/2}`).join(' ')}" fill="none" stroke="${K}" stroke-width="4"/>`;
+  for(let i=0;i<n;i++){const x=pad+gap*i,a=S.ans[i],cur=i===S.step&&a===undefined;
+    const f=a===undefined?(cur?'#fff':'#f5e3b0'):(a===Q[i].a?'#2e9e5b':'#d0332b');
+    s+=bead(x,H/2,cur?19:16,f,cur?'bob':'');
+    s+=`<text x="${x}" y="${H/2+6}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="17" fill="${a===undefined?K:'#fff'}">${a===undefined?i+1:(a===Q[i].a?'✓':'✗')}</text>`}
+  return `<div class="chain"><svg viewBox="0 0 ${W} ${H}" aria-label="Fortschritt: ${S.ans.length} von ${n} beantwortet">${s}</svg></div>`;
 }
-const head=r=>`<div class="top"><h1>Protein-Quiz</h1><span>${r}</span></div>`;
 const score=()=>S.ans.filter((a,i)=>a===Q[i].a).length;
+const bigHero=sub=>{hero.className='hero big';hero.innerHTML=`<div class="in"><h1>Protein-Quiz</h1><p class="sub">${sub}</p></div><div class="scene">${PIC.scene()}</div>`};
+const miniHero=()=>{hero.className='hero mini';hero.innerHTML=`<div class="in"><h1>Protein-Quiz</h1>${chain()}</div>`};
 
 function start(){
-  app.innerHTML=head('5 Fragen')+chain()+`
-   <p style="margin:6px 0 14px">Teste, was du über Proteine gelernt hast. Tippe auf die richtige Antwort, du siehst sofort, ob sie stimmt.</p>
-   <div class="rule"></div>
-   <div class="row"><span>Fragen</span><span class="v">5</span></div>
-   <div class="row"><span>Antworten pro Frage</span><span class="v">3</span></div>
-   <div class="row"><span>Zeit</span><span class="v">ca. 2 Min.</span></div>
-   <div class="rule"></div>
+  bigHero('Was weißt du über Eiweiß?');
+  app.innerHTML=`<span class="tag">5 Fragen · ca. 2 Minuten</span>
+   <h2>Teste dein Wissen über Proteine!</h2>
+   <p style="margin:0">Tippe bei jeder Frage auf die richtige Antwort. Du siehst sofort, ob sie stimmt, und bekommst eine kurze Erklärung.</p>
+   <div class="facts"><div><b>20</b><span>Aminosäuren</span></div><div><b>0,9 g</b><span>pro kg für Jugendliche</span></div><div><b>4 kcal</b><span>pro Gramm</span></div></div>
    <form id="f"><label for="nm">Dein Vorname (freiwillig)</label>
    <input type="text" id="nm" maxlength="30" autocomplete="given-name" value="${esc(S.name)}">
-   <button class="btn" type="submit">Quiz starten →</button></form>`;
-  document.getElementById('f').onsubmit=e=>{e.preventDefault();S.name=document.getElementById('nm').value.trim();S.step=0;S.ans=[];render()};
+   <button class="btn" type="submit">Los geht's →</button></form>`;
+  document.getElementById('f').onsubmit=e=>{e.preventDefault();S.name=document.getElementById('nm').value.trim();S.step=0;S.ans=[];render();window.scrollTo(0,0)};
 }
 
 function question(){
-  const i=S.step,q=Q[i],a=S.ans[i],done=a!==undefined;
-  app.innerHTML=head(`Frage ${i+1} von ${Q.length}`)+chain()+`<div class="rule"></div>
-   <div class="qn">Frage ${i+1}</div><h2>${q.q}</h2>
-   <div class="opts">${q.o.map((o,k)=>{
-     let c='';if(done){c=k===q.a?'ok':(k===a?'no':'dim')}
+  miniHero();
+  const i=S.step,q=Q[i],a=S.ans[i],done=a!==undefined,right=a===q.a;
+  app.innerHTML=`<div class="pic">${PIC[q.p]()}</div><span class="tag">Frage ${i+1} von ${Q.length}</span><h2>${q.q}</h2>
+   <div class="opts">${q.o.map((o,k)=>{let c='';if(done)c=k===q.a?'ok':(k===a?'no':'dim');
      return `<button class="opt ${c}" data-k="${k}" ${done?'disabled':''}><b>${L[k]}</b>${o}</button>`}).join('')}</div>
-   ${done?`<div class="fb ${a===q.a?'ok':'no'}" role="status"><strong>${a===q.a?'Richtig!':'Leider falsch.'}</strong> ${q.e}</div>
-   <button class="btn" id="nx">${i<Q.length-1?'Nächste Frage →':'Ergebnis ansehen →'}</button>`:''}`;
-  app.querySelectorAll('.opt:not(:disabled)').forEach(b=>b.onclick=()=>{S.ans[i]=+b.dataset.k;render();document.getElementById('nx')?.focus()});
+   ${done?`<div class="fb ${right?'ok':'no'}" role="status"><i>${right?'✓':'✗'}</i><div><strong>${right?'Richtig!':'Leider falsch.'}</strong>${q.e}</div></div>
+   <button class="btn" id="nx">${i<Q.length-1?'Nächste Frage →':'Zum Ergebnis →'}</button>`:''}`;
+  app.querySelectorAll('.opt:not(:disabled)').forEach(b=>b.onclick=()=>{S.ans[i]=+b.dataset.k;render();document.getElementById('nx')?.focus({preventScroll:true})});
   const nx=document.getElementById('nx');if(nx)nx.onclick=()=>{S.step++;render();window.scrollTo(0,0)};
 }
 
 function result(){
+  miniHero();
   const p=score(),msg=p===5?'Perfekt! Du bist ein Protein-Profi.':p>=3?'Gut gemacht!':'Schau dir die Lösungen noch einmal an.';
-  app.innerHTML=head('Ergebnis')+chain()+`<div class="rule"></div>
-   <div class="qn">${S.name?esc(S.name)+', du':'Du'} hast</div>
-   <div class="big">${p}<small> / ${Q.length} richtig</small></div>
-   <p style="font-weight:800;font-size:20px;margin:8px 0 4px">${msg}</p>
-   <div class="rule"></div>
+  app.innerHTML=`<div class="score">${PIC.medal(p)}<div><span class="tag">${S.name?esc(S.name)+', dein':'Dein'} Ergebnis</span>
+   <div class="big">${p}<small> von ${Q.length} richtig</small></div><h2 style="margin:6px 0 0">${msg}</h2></div></div>
    <div class="rev">${Q.map((q,i)=>{const y=S.ans[i]===q.a;return `<div class="${y?'y':'n'}"><i>${y?'✓':'✗'}</i><span><b>${q.q}</b><br>Richtig: ${L[q.a]}) ${q.o[q.a]}${y?'':` · Deine Antwort: ${L[S.ans[i]]}) ${q.o[S.ans[i]]}`}</span></div>`}).join('')}</div>
-   <p class="note" style="margin-top:14px">Zeig dieses Ergebnis deiner Lehrkraft.</p>
+   <p class="note">Zeig dieses Ergebnis deiner Lehrkraft.</p>
    <button class="btn ghost" id="again">Nochmal spielen</button>`;
-  document.getElementById('again').onclick=()=>{S={step:-1,ans:[],name:S.name};render()};
+  document.getElementById('again').onclick=()=>{S={step:-1,ans:[],name:S.name};render();window.scrollTo(0,0)};
 }
 
 function teacher(){
-  let url=location.href.split('#')[0];
-  app.innerHTML=head('QR-Code für die Klasse')+`
-   <p style="margin:10px 0 0">Zeig diesen Code am Beamer. Die Schüler scannen ihn mit der Handy-Kamera und starten das Quiz.</p>
-   <div id="qr" role="img" aria-label="QR-Code zum Quiz"></div>
-   <div class="url" id="u"></div>
-   <div class="thin"></div>
+  bigHero('Scanne den Code mit deiner Handy-Kamera');
+  const url=location.href.split('#')[0];
+  app.innerHTML=`<span class="tag">Für die Lehrkraft</span><h2>QR-Code für die Klasse</h2>
+   <p style="margin:0">Zeig diese Seite am Beamer. Die Schüler scannen den Code und starten das Quiz auf ihrem Handy.</p>
+   <div class="qrbox" id="qr" role="img" aria-label="QR-Code zum Quiz"></div>
+   <div class="url" id="u"></div><hr>
    <label for="lk">Anderen Link verwenden</label>
    <input type="text" id="lk" value="${esc(url)}">
-   <button class="btn ghost" id="mk">QR-Code neu erstellen</button>
-   <div class="rule"></div>
-   <div class="qn">Lösungen</div><div class="sol">
-   ${Q.map((q,i)=>`<div class="row"><span>${i+1}. ${q.q}</span><span class="v">${L[q.a]}) ${q.o[q.a]}</span></div>`).join('')}</div>`;
-  const draw=u=>{const box=document.getElementById('qr');box.innerHTML='';document.getElementById('u').textContent=u;
+   <button class="btn ghost" id="mk">QR-Code neu erstellen</button><hr>
+   <span class="tag">Lösungen</span>
+   <div class="sol">${Q.map((q,i)=>`<div><span>${i+1}. ${q.q}</span><b>${L[q.a]}) ${q.o[q.a]}</b></div>`).join('')}</div>`;
+  const draw=u=>{const box=document.getElementById('qr');document.getElementById('u').textContent=u;
     try{const q=qrcode(0,'M');q.addData(unescape(encodeURIComponent(u)),'Byte');q.make();box.innerHTML=q.createSvgTag({cellSize:8,margin:2,scalable:true})}
     catch(e){box.textContent='Dieser Link ist zu lang für einen QR-Code. Bitte einen kürzeren Link verwenden.'}};
   draw(url);
@@ -2471,7 +2526,7 @@ function render(){
 }
 window.claude?.hot?.snapshot?.(()=>S);
 const boot=d=>{if(d&&Array.isArray(d.ans))S=Object.assign(S,d);render()};
-window.addEventListener('hashchange',render);
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
