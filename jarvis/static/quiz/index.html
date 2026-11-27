@@ -2621,10 +2621,10 @@ function ranking(){
     document.getElementById('kf').onsubmit=e=>{e.preventDefault();KEY=document.getElementById('pw').value;load(true)};return}
   tv.innerHTML=`<h2>Ranking</h2><div class="stat" id="st"></div><div class="rank" id="rk"><p class="note">Lädt …</p></div>
    <hr><span class="tag">Wie viele haben richtig geantwortet?</span><div class="bars" id="bq"></div>
-   <hr><button class="btn ghost" id="clr">Alle Ergebnisse löschen (neue Klasse)</button><div id="cf"></div>`;
-  document.getElementById('clr').onclick=()=>{document.getElementById('cf').innerHTML=`<p style="font-weight:800;margin:14px 0 0">Wirklich alle Ergebnisse löschen?</p><div style="display:flex;gap:10px"><button class="btn" id="yes">Ja, löschen</button><button class="btn ghost" id="no">Abbrechen</button></div>`;
-    document.getElementById('no').onclick=()=>document.getElementById('cf').innerHTML='';
-    document.getElementById('yes').onclick=async()=>{await fetch('/api/quiz/results?quiz=protein',{method:'DELETE',headers:{'X-Jarvis-Key':KEY}}).catch(()=>{});document.getElementById('cf').innerHTML='';load()}};
+   <hr><button class="btn ghost" id="clr">Alle Ergebnisse löschen (neue Klasse)</button><div id="confirm"></div>`;
+  document.getElementById('clr').onclick=()=>{document.getElementById('confirm').innerHTML=`<p style="font-weight:800;margin:14px 0 0">Wirklich alle Ergebnisse löschen?</p><div style="display:flex;gap:10px"><button class="btn" id="yes">Ja, löschen</button><button class="btn ghost" id="no">Abbrechen</button></div>`;
+    document.getElementById('no').onclick=()=>document.getElementById('confirm').innerHTML='';
+    document.getElementById('yes').onclick=async()=>{await fetch('/api/quiz/results?quiz=protein',{method:'DELETE',headers:{'X-Jarvis-Key':KEY}}).catch(()=>{});document.getElementById('confirm').innerHTML='';load()}};
   load();timer=setInterval(load,4000);
 }
 async function load(first){
