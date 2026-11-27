@@ -2596,7 +2596,7 @@ function render(){
   const t=location.hash==='#lehrer';
   if(!t)clearInterval(timer);
   if(t)teacher();else if(S.step<0)start();else if(S.step<Q.length)question();else result();
-  foot.innerHTML=t?'<a href="#">← Zum Quiz</a>':'<a href="#lehrer">Lehrer-Ansicht mit QR-Code</a>';
+  foot.innerHTML=t?'<a href="#">← Zum Quiz</a>':'';
 }
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 render();
